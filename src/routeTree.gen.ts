@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FarmFreshRouteImport } from './routes/farm-fresh'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as OurFarmRouteImport } from './routes/our-farm'
+import { Route as VisitRouteImport } from './routes/visit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FarmFreshRoute = FarmFreshRouteImport.update({
+  id: '/farm-fresh',
+  path: '/farm-fresh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurFarmRoute = OurFarmRouteImport.update({
+  id: '/our-farm',
+  path: '/our-farm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitRoute = VisitRouteImport.update({
+  id: '/visit',
+  path: '/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/farm-fresh': typeof FarmFreshRoute
+  '/gallery': typeof GalleryRoute
+  '/our-farm': typeof OurFarmRoute
+  '/visit': typeof VisitRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/farm-fresh': typeof FarmFreshRoute
+  '/gallery': typeof GalleryRoute
+  '/our-farm': typeof OurFarmRoute
+  '/visit': typeof VisitRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/farm-fresh': typeof FarmFreshRoute
+  '/gallery': typeof GalleryRoute
+  '/our-farm': typeof OurFarmRoute
+  '/visit': typeof VisitRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/farm-fresh' | '/gallery' | '/our-farm' | '/visit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/farm-fresh' | '/gallery' | '/our-farm' | '/visit'
+  id: '__root__' | '/' | '/farm-fresh' | '/gallery' | '/our-farm' | '/visit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FarmFreshRoute: typeof FarmFreshRoute
+  GalleryRoute: typeof GalleryRoute
+  OurFarmRoute: typeof OurFarmRoute
+  VisitRoute: typeof VisitRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/farm-fresh': {
+      id: '/farm-fresh'
+      path: '/farm-fresh'
+      fullPath: '/farm-fresh'
+      preLoaderRoute: typeof FarmFreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-farm': {
+      id: '/our-farm'
+      path: '/our-farm'
+      fullPath: '/our-farm'
+      preLoaderRoute: typeof OurFarmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit': {
+      id: '/visit'
+      path: '/visit'
+      fullPath: '/visit'
+      preLoaderRoute: typeof VisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FarmFreshRoute: FarmFreshRoute,
+  GalleryRoute: GalleryRoute,
+  OurFarmRoute: OurFarmRoute,
+  VisitRoute: VisitRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

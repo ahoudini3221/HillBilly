@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep reusable farm page content and the shared header/footer in `src/components/farm-site.tsx`; route files own unique metadata and page selection so all sections remain directly navigable.
+- Use imported `.asset.json` URLs for farm photography; these preserve CDN hosting without storing large images in the repository.
+- Keep the farm's editorial green-and-cream styling in semantic CSS tokens in `src/styles.css` so page treatments remain consistent.
+- Availability and hours are not assumed; direct visitors to the farm's verified phone contacts until the owner supplies specifics.
